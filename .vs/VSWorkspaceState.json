@@ -1,0 +1,16 @@
+{
+  "ExpandedNodes": [
+    "",
+    "\\static",
+    "\\templates",
+    "\\venv",
+    "\\venv\\Lib",
+    "\\venv\\Lib\\site-packages",
+    "\\venv\\Lib\\site-packages\\werkzeug",
+    "\\venv\\Lib\\site-packages\\werkzeug-3.1.3.dist-info",
+    "\\venv\\Lib\\site-packages\\_distutils_hack",
+    "\\__pycache__"
+  ],
+  "SelectedNode": "\\venv\\Lib\\site-packages\\werkzeug",
+  "PreviewInSolutionExplorer": false
+}

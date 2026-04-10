@@ -1,0 +1,140 @@
+{% extends "base.html" %}
+
+{% block title %}Add Student - Student Grade Calculator{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+        <div class="card">
+            <div class="card-header bg-success text-white">
+                <h3 class="mb-0"><i class="fas fa-user-plus me-2"></i>Add New Student</h3>
+            </div>
+            <div class="card-body">
+                <form id="studentForm" method="POST">
+                    <div class="mb-3">
+                        <label for="name" class="form-label">Student Name</label>
+                        <input type="text" class="form-control" id="name" name="name" required>
+                    </div>
+
+                    <div id="subjectsContainer">
+                        <div class="subject-row mb-3">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <label class="form-label">Subject</label>
+                                    <input type="text" class="form-control subject-input" name="subjects[]" required>
+                                </div>
+                                <div class="col-md-5">
+                                    <label class="form-label">Grade</label>
+                                    <input type="number" class="form-control grade-input" name="grades[]" min="0" max="100" step="0.01" required>
+                                </div>
+                                <div class="col-md-1 d-flex align-items-end">
+                                    <button type="button" class="btn btn-danger remove-subject" style="display: none;">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <button type="button" id="addSubject" class="btn btn-outline-primary">
+                            <i class="fas fa-plus me-1"></i>Add Another Subject
+                        </button>
+                    </div>
+
+                    <div class="d-grid">
+                        <button type="submit" class="btn btn-success">
+                            <i class="fas fa-save me-1"></i>Save Student
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const subjectsContainer = document.getElementById('subjectsContainer');
+    const addSubjectBtn = document.getElementById('addSubject');
+    const studentForm = document.getElementById('studentForm');
+
+    // Add new subject row
+    addSubjectBtn.addEventListener('click', function() {
+        const subjectRows = subjectsContainer.querySelectorAll('.subject-row');
+        const newRow = subjectRows[0].cloneNode(true);
+
+        // Clear input values
+        newRow.querySelector('.subject-input').value = '';
+        newRow.querySelector('.grade-input').value = '';
+
+        // Show remove button
+        newRow.querySelector('.remove-subject').style.display = 'block';
+
+        subjectsContainer.appendChild(newRow);
+        updateRemoveButtons();
+    });
+
+    // Remove subject row
+    subjectsContainer.addEventListener('click', function(e) {
+        if (e.target.classList.contains('remove-subject') || e.target.closest('.remove-subject')) {
+            e.target.closest('.subject-row').remove();
+            updateRemoveButtons();
+        }
+    });
+
+    // Update remove buttons visibility
+    function updateRemoveButtons() {
+        const subjectRows = subjectsContainer.querySelectorAll('.subject-row');
+        subjectRows.forEach((row, index) => {
+            const removeBtn = row.querySelector('.remove-subject');
+            removeBtn.style.display = subjectRows.length > 1 ? 'block' : 'none';
+        });
+    }
+
+    // Form validation
+    studentForm.addEventListener('submit', function(e) {
+        const name = document.getElementById('name').value.trim();
+        const subjects = document.querySelectorAll('.subject-input');
+        const grades = document.querySelectorAll('.grade-input');
+
+        if (!name) {
+            alert('Please enter a student name.');
+            e.preventDefault();
+            return;
+        }
+
+        let hasValidSubject = false;
+        subjects.forEach(subject => {
+            if (subject.value.trim()) {
+                hasValidSubject = true;
+            }
+        });
+
+        if (!hasValidSubject) {
+            alert('Please enter at least one subject.');
+            e.preventDefault();
+            return;
+        }
+
+        let hasValidGrade = false;
+        grades.forEach(grade => {
+            const value = parseFloat(grade.value);
+            if (!isNaN(value) && value >= 0 && value <= 100) {
+                hasValidGrade = true;
+            }
+        });
+
+        if (!hasValidGrade) {
+            alert('Please enter valid grades (0-100).');
+            e.preventDefault();
+            return;
+        }
+    });
+
+    updateRemoveButtons();
+});
+</script>
+{% endblock %}

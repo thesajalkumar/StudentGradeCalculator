@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+
+{% block title %}{{ name }} - Student Grade Calculator{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header bg-info text-white">
+                <h3 class="mb-0"><i class="fas fa-user-graduate me-2"></i>{{ name }}'s Grades</h3>
+            </div>
+            <div class="card-body">
+                <div class="row mb-4">
+                    <div class="col-md-6">
+                        <h4>Average Grade: <strong>{{ "%.2f"|format(average) }}</strong></h4>
+                    </div>
+                    <div class="col-md-6 text-end">
+                        <span class="badge grade-badge grade-{{ letter_grade }}">
+                            Grade: {{ letter_grade }}
+                        </span>
+                    </div>
+                </div>
+
+                <h5>Subject Details:</h5>
+                <div class="table-responsive">
+                    <table class="table table-striped">
+                        <thead>
+                            <tr>
+                                <th>Subject</th>
+                                <th>Grade</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for subject, grade in zip(student['subjects'], student['grades']) %}
+                                <tr>
+                                    <td>{{ subject }}</td>
+                                    <td>{{ grade }}</td>
+                                    <td>
+                                        {% if grade >= 90 %}
+                                            <span class="badge bg-success">Excellent</span>
+                                        {% elif grade >= 80 %}
+                                            <span class="badge bg-primary">Good</span>
+                                        {% elif grade >= 70 %}
+                                            <span class="badge bg-warning">Satisfactory</span>
+                                        {% elif grade >= 60 %}
+                                            <span class="badge bg-secondary">Needs Improvement</span>
+                                        {% else %}
+                                            <span class="badge bg-danger">Failing</span>
+                                        {% endif %}
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="mt-4">
+                    <a href="{{ url_for('index') }}" class="btn btn-secondary">
+                        <i class="fas fa-arrow-left me-1"></i>Back to All Students
+                    </a>
+                    <a href="{{ url_for('add_student') }}" class="btn btn-primary">
+                        <i class="fas fa-plus me-1"></i>Add Another Student
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

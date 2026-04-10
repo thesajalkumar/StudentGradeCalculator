@@ -1,0 +1,58 @@
+{
+    "sajal": {
+        "subjects": [
+            "python",
+            "c++"
+        ],
+        "grades": [
+            87.0,
+            98.0
+        ]
+    },
+    "tanish ": {
+        "subjects": [
+            "Python",
+            "C++",
+            "Html",
+            "Java"
+        ],
+        "grades": [
+            95.0,
+            85.0,
+            95.0,
+            65.0
+        ]
+    },
+    "john": {
+        "subjects": [
+            "c"
+        ],
+        "grades": [
+            45.0
+        ]
+    },
+    "sagar": {
+        "subjects": [
+            "python",
+            "c++",
+            "bio"
+        ],
+        "grades": [
+            78.0,
+            98.0,
+            11.0
+        ]
+    },
+    "saurav": {
+        "subjects": [
+            "python",
+            "C++",
+            "math"
+        ],
+        "grades": [
+            77.0,
+            88.0,
+            55.0
+        ]
+    }
+}
